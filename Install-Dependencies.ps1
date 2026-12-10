@@ -48,8 +48,20 @@ try {
             }
         }
         $clone = Join-Path $stage $entry.Name
-        & git -c advice.detachedHead=false clone --quiet --depth 1 --branch $pin.tag "https://github.com/$($pin.repo).git" $clone
-        if ($LASTEXITCODE -ne 0) { throw "Git clone failed for $($pin.repo)" }
+        $remote = "https://github.com/$($pin.repo).git"
+        if ($pin.tag) {
+            & git -c advice.detachedHead=false clone --quiet --depth 1 --branch $pin.tag $remote $clone
+            if ($LASTEXITCODE -ne 0) { throw "Git clone failed for $($pin.repo)" }
+        } else {
+            & git init --quiet $clone
+            if ($LASTEXITCODE -ne 0) { throw "Git init failed for $($pin.repo)" }
+            & git -C $clone remote add origin $remote
+            if ($LASTEXITCODE -ne 0) { throw "Git remote setup failed for $($pin.repo)" }
+            & git -C $clone fetch --quiet --depth 1 origin $pin.commit
+            if ($LASTEXITCODE -ne 0) { throw "Git fetch failed for $($pin.repo)" }
+            & git -C $clone checkout --quiet --detach FETCH_HEAD
+            if ($LASTEXITCODE -ne 0) { throw "Git checkout failed for $($pin.repo)" }
+        }
         $head = & git -C $clone rev-parse HEAD
         if ($LASTEXITCODE -ne 0 -or $head -ne $pin.commit) { throw "Commit mismatch for $($pin.repo)" }
         $pluginUpdates[$destination] = $clone

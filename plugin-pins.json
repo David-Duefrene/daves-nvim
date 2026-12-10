@@ -1,4 +1,14 @@
 {
+  "bufferline.nvim": {
+    "repo": "akinsho/bufferline.nvim",
+    "tag": "v4.9.1",
+    "commit": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3"
+  },
+  "gitsigns.nvim": {
+    "repo": "lewis6991/gitsigns.nvim",
+    "tag": "v2.1.0",
+    "commit": "a462f416e2ce4744531c6256252dee99a7d34a83"
+  },
   "lazy.nvim": {
     "repo": "folke/lazy.nvim",
     "tag": "v11.17.5",
@@ -9,10 +19,24 @@
     "tag": "v16.0.2",
     "commit": "0fa4a847929fc6beae40a3063615a58115678c34"
   },
+  "lualine.nvim": {
+    "repo": "nvim-lualine/lualine.nvim",
+    "commit": "221ce6b2d999187044529f49da6554a92f740a96"
+  },
+  "mini.pairs": {
+    "repo": "nvim-mini/mini.pairs",
+    "tag": "v0.18.0",
+    "commit": "4a014143fcb4e9df26198ccb3ecff3b9e77a048c"
+  },
   "nvim-lspconfig": {
     "repo": "neovim/nvim-lspconfig",
     "tag": "v2.13.0",
     "commit": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8"
+  },
+  "persistence.nvim": {
+    "repo": "folke/persistence.nvim",
+    "tag": "v3.1.0",
+    "commit": "c45ff862b53ce07a853a753fb0b33e148dbb99d2"
   },
   "snacks.nvim": {
     "repo": "folke/snacks.nvim",
