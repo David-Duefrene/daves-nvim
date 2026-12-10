@@ -1,0 +1,32 @@
+{
+  "lazy.nvim": {
+    "repo": "folke/lazy.nvim",
+    "tag": "v11.17.5",
+    "commit": "85c7ff3711b730b4030d03144f6db6375044ae82"
+  },
+  "LazyVim": {
+    "repo": "LazyVim/LazyVim",
+    "tag": "v16.0.2",
+    "commit": "0fa4a847929fc6beae40a3063615a58115678c34"
+  },
+  "nvim-lspconfig": {
+    "repo": "neovim/nvim-lspconfig",
+    "tag": "v2.13.0",
+    "commit": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8"
+  },
+  "snacks.nvim": {
+    "repo": "folke/snacks.nvim",
+    "tag": "v2.32.0",
+    "commit": "e620d0144be6c3fba16026e94a98d4a56d56f1d1"
+  },
+  "tokyonight.nvim": {
+    "repo": "folke/tokyonight.nvim",
+    "tag": "v4.14.1",
+    "commit": "545d72cde6400835d895160ecb5853874fd5156d"
+  },
+  "which-key.nvim": {
+    "repo": "folke/which-key.nvim",
+    "tag": "v3.17.0",
+    "commit": "fcbf4eea17cb299c02557d576f0d568878e354a4"
+  }
+}
