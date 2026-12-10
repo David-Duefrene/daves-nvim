@@ -71,13 +71,21 @@ try {
         $pin = $entry.Value
         $destination = Join-Path $toolRoot $pin.directory
         if (Test-Path -LiteralPath $destination) { continue }
-        $archive = Join-Path $stage "$($entry.Name).zip"
+        $tarArchive = $pin.url.EndsWith('.tar.gz')
+        $extension = if ($tarArchive) { '.tar.gz' } else { '.zip' }
+        $archive = Join-Path $stage ($entry.Name + $extension)
         Invoke-WebRequest -UseBasicParsing -Uri $pin.url -OutFile $archive
         if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $pin.sha256) {
             throw "SHA-256 mismatch for $($pin.url)"
         }
         $extract = Join-Path $stage $entry.Name
-        Expand-Archive -LiteralPath $archive -DestinationPath $extract
+        if ($tarArchive) {
+            $null = New-Item -ItemType Directory -Path $extract
+            & tar.exe -xzf $archive -C $extract
+            if ($LASTEXITCODE -ne 0) { throw "Archive extraction failed for $($pin.url)" }
+        } else {
+            Expand-Archive -LiteralPath $archive -DestinationPath $extract
+        }
         if ($entry.Name -eq 'node') { $extract = Join-Path $extract $pin.directory }
         Publish-Directory $extract $destination
     }

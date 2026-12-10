@@ -42,5 +42,13 @@
   "which-key.nvim": {
     "branch": "main",
     "commit": "fcbf4eea17cb299c02557d576f0d568878e354a4"
+  },
+  "nvim-dap": {
+    "branch": "master",
+    "commit": "6a5bba0ddea5d419a783e170c20988046376090d"
+  },
+  "one-small-step-for-vimkind": {
+    "branch": "main",
+    "commit": "1af6ffb9b5229a856e8090fa2f690e0931a5aace"
   }
 }
